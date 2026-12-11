@@ -3,14 +3,18 @@ import TeamFeed from "@/components/team/TeamFeed";
 import StatsBar from "@/components/about/StatsBar";
 import { Metadata } from "next";
 import { notFound } from "next/navigation"; // Added for safety
+import JsonLd from "@/components/seo/JsonLd";
+import { buildMetadata, buildBreadcrumbJsonLd } from "@/app/lib/seo";
 
 // FIX: Enable ISR. This updates the page cache every 60 seconds.
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: "Studio",
-  description: "About Permitas Architecture and our team.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "About Permitas | Planning & Building Control Consultancy",
+  description:
+    "Meet the Permitas team. We provide planning application drawings, building regulations support, permitted development guidance and change of use submissions across England.",
+  path: "/about",
+});
 
 export default async function AboutPage() {
   // 1. Fetch team members
@@ -24,16 +28,23 @@ export default async function AboutPage() {
 
   return (
     <div className="w-full bg-white pt-20 pb-0 overflow-x-hidden">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
       <div className="container mx-auto px-6 md:px-12">
         {/* Introduction Section */}
         <section className="max-w-4xl mb-24">
           <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 leading-none">
-            The Studio
+            About Permitas
           </h1>
           <p className="text-xl md:text-3xl leading-relaxed text-gray-900 font-light">
-            We are a design practice focused on creating timeless, sustainable
-            spaces that resonate with their environment. Our approach combines
-            rigorous technical detail with artistic intuition.
+            We are an England-wide architectural planning and building control
+            consultancy helping homeowners, landlords, and developers navigate
+            planning applications, building regulations drawings, permitted
+            development, and change of use proposals with clarity and precision.
           </p>
         </section>
       </div>

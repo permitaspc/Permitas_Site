@@ -48,10 +48,28 @@ export default function Footer({
                 Home
               </Link>
               <Link
+                href="/services"
+                className="hover:text-gray-400 transition-colors"
+              >
+                Services
+              </Link>
+              <Link
                 href="/projects"
                 className="hover:text-gray-400 transition-colors"
               >
                 Work
+              </Link>
+              <Link
+                href="/about"
+                className="hover:text-gray-400 transition-colors"
+              >
+                About
+              </Link>
+              <Link
+                href="/faq"
+                className="hover:text-gray-400 transition-colors"
+              >
+                FAQ
               </Link>
               <Link
                 href="/contact"
@@ -69,16 +87,16 @@ export default function Footer({
                 CONTACT
               </h3>
               <a
-                href={`mailto:${contactEmail || "hello@permitas.com"}`}
+                href={`mailto:${contactEmail || "planning@permitas.co.uk"}`}
                 className="block text-xl md:text-2xl hover:underline mb-2"
               >
-                {contactEmail || "hello@permitas.com"}
+                {contactEmail || "planning@permitas.co.uk"}
               </a>
               <a
-                href={`tel:${contactPhone || "+91 000 000 0000"}`}
+                href={`tel:${contactPhone || "+447482789852"}`}
                 className="block text-xl md:text-2xl hover:underline"
               >
-                {contactPhone || "+91 000 000 0000"}
+                {contactPhone || "+44 7482 789852"}
               </a>
             </div>
 

@@ -5,6 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { DocumentRenderer } from "@keystatic/core/renderer";
 import ParallaxImage from "@/components/projects/ParallaxImage";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  buildMetadata,
+  buildProjectJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/app/lib/seo";
 
 export async function generateStaticParams() {
   const projects = await reader.collections.projects.all();
@@ -19,7 +25,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = await reader.collections.projects.read(slug);
   if (!project) return { title: "Project Not Found" };
-  return { title: `${project.title} - Permitas` };
+
+  const details = [project.category, project.location, project.year]
+    .filter(Boolean)
+    .join(" · ");
+  const description = details
+    ? `${project.title} — ${details}. Planning and building control case study by Permitas.`
+    : `${project.title} — Planning and building control case study by Permitas.`;
+
+  return buildMetadata({
+    title: project.title,
+    description,
+    path: `/projects/${slug}`,
+    image: project.coverImage,
+    type: "article",
+  });
 }
 
 export default async function ProjectPage({
@@ -48,6 +68,24 @@ export default async function ProjectPage({
 
   return (
     <main className="bg-white min-h-screen w-full relative">
+      <JsonLd
+        data={buildProjectJsonLd({
+          slug,
+          title: project.title,
+          description: `${project.title} — ${[project.category, project.location, project.year].filter(Boolean).join(", ")} project by Permitas.`,
+          coverImage: project.coverImage,
+          location: project.location,
+          year: project.year,
+          category: project.category,
+        })}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Projects", path: "/projects" },
+          { name: project.title, path: `/projects/${slug}` },
+        ])}
+      />
       {/* LAYER 0: FIXED HERO (The "Curtain" Background) 
         This stays stuck at the top while the rest scrolls over it.
       */}

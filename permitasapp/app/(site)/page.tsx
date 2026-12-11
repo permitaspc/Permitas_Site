@@ -10,11 +10,13 @@ import ServicesPillars from "@/components/home/ServicesPillars";
 import ProcessFlow from "@/components/home/ProcessFlow";
 import HomeTestimonials from "@/components/home/HomeTestimonials";
 import FeaturedProjectsGrid from "@/components/home/FeaturedProjectsGrid";
+import { buildMetadata } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Permitas | Planning & Design",
-  description: "Expert Planning & Building Control Support Across England",
-};
+export const metadata: Metadata = buildMetadata({
+  path: "/",
+  description:
+    "Expert planning applications, building regulations drawings, permitted development advice and council submission support across England.",
+});
 
 export default async function Home() {
   // 1. Fetch Homepage Singleton Data

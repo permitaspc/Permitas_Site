@@ -25,7 +25,10 @@ export default function Header({ siteTitle, logo, navItems }: HeaderProps) {
   const menu = navItems?.length
     ? navItems
     : [
+        { label: "Services", link: "/services" },
         { label: "Work", link: "/projects" },
+        { label: "About", link: "/about" },
+        { label: "FAQ", link: "/faq" },
         { label: "Contact", link: "/contact" },
       ];
 

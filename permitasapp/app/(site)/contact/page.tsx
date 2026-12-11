@@ -2,11 +2,15 @@ import { reader } from "@/app/lib/keystatic";
 import { Metadata } from "next";
 import ContactForm from "@/components/contact/ContactForm";
 import BookingWidget from "@/components/contact/BookingWidget";
+import JsonLd from "@/components/seo/JsonLd";
+import { buildMetadata, buildBreadcrumbJsonLd } from "@/app/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Get in touch with us for your next project.",
-};
+export const metadata: Metadata = buildMetadata({
+  title: "Contact Permitas | Book a Planning Consultation",
+  description:
+    "Get in touch with Permitas for planning applications, building regulations drawings, permitted development advice, or change of use support anywhere in England.",
+  path: "/contact",
+});
 
 export default async function ContactPage() {
   // 1. Fetch Contact Page content & Global Settings
@@ -45,6 +49,12 @@ export default async function ContactPage() {
 
   return (
     <div className="container mx-auto px-4 sm:px-6 md:px-12 pt-24 sm:pt-32 pb-12 min-h-screen flex flex-col justify-center">
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-start">
         {/* Left Column: Heading & Form */}
         <div className="flex flex-col">

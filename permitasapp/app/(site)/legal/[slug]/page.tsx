@@ -2,6 +2,7 @@ import { reader } from "@/app/lib/keystatic";
 import { notFound } from "next/navigation";
 import { DocumentRenderer } from "@keystatic/core/renderer";
 import { Metadata } from "next";
+import { buildMetadata } from "@/app/lib/seo";
 
 export async function generateStaticParams() {
   // The legal singleton has two fixed pages in this setup
@@ -20,7 +21,11 @@ export async function generateMetadata({
   }
 
   const title = slug === "privacy" ? "Privacy Policy" : "Terms of Service";
-  return { title: `${title} - Permitas` };
+  return buildMetadata({
+    title,
+    description: `${title} for Permitas planning and building control consultancy.`,
+    path: `/legal/${slug}`,
+  });
 }
 
 export default async function LegalPage({

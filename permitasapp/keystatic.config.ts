@@ -138,6 +138,43 @@ export default config({
         answer: fields.document({ label: "Answer", formatting: true }),
       },
     }),
+    services: collection({
+      label: "Services",
+      slugField: "title",
+      path: `${CONTENT_PREFIX}content/services/*`,
+      format: { contentField: "body" },
+      schema: {
+        title: fields.slug({ name: { label: "Service Title" } }),
+        summary: fields.text({
+          label: "SEO Summary (1-2 sentences)",
+          multiline: true,
+        }),
+        timeline: fields.text({
+          label: "Typical Timeline",
+          description: "e.g. 2–3 weeks for drawings, 8 weeks council decision",
+        }),
+        deliverables: fields.array(fields.text({ label: "Deliverable" }), {
+          label: "Key Deliverables",
+          itemLabel: (props) => props.value || "Deliverable",
+        }),
+        faqs: fields.array(
+          fields.object({
+            question: fields.text({ label: "Question" }),
+            answer: fields.text({ label: "Answer", multiline: true }),
+          }),
+          {
+            label: "Service FAQs",
+            itemLabel: (props) => props.fields.question.value || "FAQ Item",
+          },
+        ),
+        body: fields.document({
+          label: "Service Details",
+          formatting: true,
+          dividers: true,
+          links: true,
+        }),
+      },
+    }),
   },
 
   singletons: {

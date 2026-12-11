@@ -8,6 +8,13 @@ import Header from "@/components/global/Header";
 import Footer from "@/components/global/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import LoadingScreen from "@/components/global/LoadingScreen";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  SITE_URL,
+  DEFAULT_TITLE,
+  DEFAULT_DESCRIPTION,
+  buildOrganizationJsonLd,
+} from "@/app/lib/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,11 +27,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     template: "%s | Permitas",
-    default: "Permitas | Architect Portfolio",
+    default: DEFAULT_TITLE,
   },
-  description: "Modern architecture portfolio and design studio.",
+  description: DEFAULT_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    siteName: "Permitas",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [{ url: "/images/brand/logo.png", alt: "Permitas" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/images/brand/logo.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 export default async function RootLayout({
@@ -42,6 +75,7 @@ export default async function RootLayout({
         suppressHydrationWarning={true}
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
+        <JsonLd data={buildOrganizationJsonLd(settings)} />
         <SmoothScroll>
           {/* 3. Pass CMS data to Header */}
           <Header
