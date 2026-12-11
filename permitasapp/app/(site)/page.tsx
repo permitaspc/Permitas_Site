@@ -10,6 +10,7 @@ import ServicesPillars from "@/components/home/ServicesPillars";
 import ProcessFlow from "@/components/home/ProcessFlow";
 import HomeTestimonials from "@/components/home/HomeTestimonials";
 import FeaturedProjectsGrid from "@/components/home/FeaturedProjectsGrid";
+import PlanningChecker from "@/components/home/PlanningChecker";
 import { buildMetadata } from "@/app/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -133,6 +134,8 @@ export default async function Home() {
         videoUrl={homeData?.heroVideoUrl}
         fallbackImage={homeData?.heroImage}
       />
+
+      <PlanningChecker />
 
       <MissionStatement
         line1={homeData?.missionLine1}

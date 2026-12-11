@@ -5,6 +5,7 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { reader } from "@/app/lib/keystatic";
 import JsonLd from "@/components/seo/JsonLd";
+import FaqAccordion from "@/components/faq/FaqAccordion";
 import {
   buildMetadata,
   buildServiceJsonLd,
@@ -130,19 +131,14 @@ export default async function ServiceDetailPage({
             <h2 className="text-3xl font-bold tracking-tight mb-8">
               Frequently Asked Questions
             </h2>
-            <div className="space-y-6">
-              {faqs.map((faq, idx) => (
-                <div
-                  key={idx}
-                  className="border border-black/10 p-6 md:p-8 bg-white"
-                >
-                  <h3 className="text-lg md:text-xl font-bold mb-3">
-                    {faq.question}
-                  </h3>
-                  <p className="text-gray-700 leading-relaxed">{faq.answer}</p>
-                </div>
-              ))}
-            </div>
+            <FaqAccordion
+              showSearch={false}
+              items={faqs.map((faq, idx) => ({
+                id: `${slug}-faq-${idx}`,
+                question: faq.question,
+                answer: faq.answer,
+              }))}
+            />
           </section>
         )}
 

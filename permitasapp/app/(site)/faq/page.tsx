@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { DocumentRenderer } from "@keystatic/core/renderer";
 import { ArrowUpRight } from "lucide-react";
 import { reader } from "@/app/lib/keystatic";
 import JsonLd from "@/components/seo/JsonLd";
+import FaqAccordion, {
+  type FaqAccordionItem,
+} from "@/components/faq/FaqAccordion";
 import {
   buildMetadata,
   buildFaqJsonLd,
@@ -78,6 +80,24 @@ export default async function FaqPage() {
     })),
   ];
 
+  const allAccordionItems: FaqAccordionItem[] = [
+    ...resolvedCmsFaqs
+      .filter((f) => f.plainText)
+      .map((f) => ({
+        id: f.id,
+        question: f.question,
+        answer: f.plainText,
+        category: "General",
+      })),
+    ...serviceFaqs.map((f) => ({
+      id: f.id,
+      question: f.question,
+      answer: f.plainText,
+      category: f.serviceTitle,
+      serviceSlug: f.serviceSlug,
+    })),
+  ];
+
   return (
     <div className="w-full bg-white text-black pt-32 pb-24">
       <JsonLd
@@ -104,44 +124,7 @@ export default async function FaqPage() {
           </p>
         </header>
 
-        <div className="space-y-6">
-          {resolvedCmsFaqs.map((faq) => (
-            <section
-              key={faq.id}
-              className="border border-black/15 p-6 md:p-8 bg-white"
-            >
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-3">
-                {faq.question}
-              </h2>
-              <div className="prose prose-neutral max-w-none text-gray-700">
-                <DocumentRenderer document={faq.doc} />
-              </div>
-            </section>
-          ))}
-
-          {serviceFaqs.map((faq) => (
-            <section
-              key={faq.id}
-              className="border border-black/15 p-6 md:p-8 bg-white"
-            >
-              <div className="flex items-center justify-between gap-4 mb-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-gray-500">
-                  {faq.serviceTitle}
-                </span>
-                <Link
-                  href={`/services/${faq.serviceSlug}`}
-                  className="text-xs font-mono underline underline-offset-4 text-gray-600 hover:text-black"
-                >
-                  View Service
-                </Link>
-              </div>
-              <h2 className="text-xl md:text-2xl font-bold tracking-tight mb-3">
-                {faq.question}
-              </h2>
-              <p className="text-gray-700 leading-relaxed">{faq.plainText}</p>
-            </section>
-          ))}
-        </div>
+        <FaqAccordion items={allAccordionItems} showSearch={true} />
 
         <section className="mt-16 bg-neutral-950 text-white p-10 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>

@@ -33,18 +33,17 @@ console.log(`[Keystatic Config] Storage Strategy: ${storageStrategy.kind}`);
 // const isGitHubMode = false; // Forced to false because storageStrategy is hardcoded to local above
 const isGitHubMode = storageStrategy.kind === "github";
 
-// In GitHub mode, we are at Repo Root, so we need to go into 'permitasapp/public/images'
-// In Local mode, we are likely running 'npm run dev' inside 'permitasapp', so 'public/images' is correct.
-const ASSET_BASE_PATH = isGitHubMode
-  ? "permitasapp/public/images"
-  : "public/images";
-
 const ASSET_PUBLIC_PATH = "/images";
 
-const CONTENT_PREFIX = isGitHubMode ? "permitasapp/" : "";
+function createKeystaticConfig(useGitHub: boolean) {
+  const ASSET_BASE_PATH = useGitHub
+    ? "permitasapp/public/images"
+    : "public/images";
+  const CONTENT_PREFIX = useGitHub ? "permitasapp/" : "";
 
-export default config({
-  storage: storageStrategy,
+  return config({
+    storage:
+      useGitHub && repo ? { kind: "github" as const, repo } : { kind: "local" as const },
 
   collections: {
     projects: collection({
@@ -367,4 +366,9 @@ export default config({
       },
     }),
   },
-});
+  });
+}
+
+export const localReaderConfig = createKeystaticConfig(false);
+
+export default createKeystaticConfig(isGitHubMode);
