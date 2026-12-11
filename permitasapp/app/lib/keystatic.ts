@@ -19,8 +19,10 @@ const branch =
   process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_REF ||
   process.env.VERCEL_GIT_COMMIT_REF;
 
+const isBuild = process.env.CI === "1";
+
 export const reader =
-  isProduction && cleanRepo
+  isProduction && cleanRepo && !isBuild
     ? createGitHubReader(keystaticConfig, {
         repo: repo,
         ref: branch || undefined,
