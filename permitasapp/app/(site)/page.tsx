@@ -149,7 +149,23 @@ export default async function Home() {
       <ProcessFlow steps={homeData?.processSteps} />
 
       {/* Selected Works - Re-styled for Dark Theme */}
-      <section className="container mx-auto px-6 md:px-12 py-24 border-t border-white/10">
+      <section className="container mx-auto px-5 sm:px-6 md:px-12 py-14 md:py-20 border-t border-white/10">
+        <div className="flex items-end justify-between mb-8">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+              Portfolio
+            </p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter">
+              Selected Projects
+            </h2>
+          </div>
+          <Link
+            href="/projects"
+            className="text-xs font-mono uppercase tracking-widest text-gray-400 hover:text-white transition-colors"
+          >
+            View All →
+          </Link>
+        </div>
         <FeaturedProjectsGrid projects={featuredProjects} />
       </section>
 

@@ -27,20 +27,20 @@ export default async function AboutPage() {
   if (!teamMembers) return notFound();
 
   return (
-    <div className="w-full bg-white pt-20 pb-0 overflow-x-hidden">
+    <div className="w-full bg-white pt-24 md:pt-28 pb-0 overflow-x-hidden">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
         ])}
       />
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container mx-auto px-5 sm:px-6 md:px-12">
         {/* Introduction Section */}
-        <section className="max-w-4xl mb-24">
-          <h1 className="text-6xl md:text-8xl font-bold tracking-tighter mb-8 leading-none">
+        <section className="max-w-4xl mb-14 md:mb-20">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter mb-6 leading-none">
             About Permitas
           </h1>
-          <p className="text-xl md:text-3xl leading-relaxed text-gray-900 font-light">
+          <p className="text-base sm:text-xl md:text-2xl leading-relaxed text-gray-900 font-light">
             We are an England-wide architectural planning and building control
             consultancy helping homeowners, landlords, and developers navigate
             planning applications, building regulations drawings, permitted

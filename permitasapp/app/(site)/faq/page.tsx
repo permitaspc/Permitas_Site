@@ -99,7 +99,7 @@ export default async function FaqPage() {
   ];
 
   return (
-    <div className="w-full bg-white text-black pt-32 pb-24">
+    <div className="w-full bg-white text-black pt-24 md:pt-28 pb-16">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -110,15 +110,15 @@ export default async function FaqPage() {
         <JsonLd data={buildFaqJsonLd(allJsonLdFaqs)} />
       )}
 
-      <div className="container mx-auto px-6 md:px-12 max-w-4xl">
-        <header className="mb-16 border-b border-black/15 pb-12">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">
+      <div className="container mx-auto px-5 sm:px-6 md:px-12 max-w-4xl">
+        <header className="mb-10 border-b border-black/15 pb-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
             Guidance &amp; Answers
           </p>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-6">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none mb-4">
             Frequently Asked Questions
           </h1>
-          <p className="text-xl text-gray-700 font-light leading-relaxed">
+          <p className="text-base sm:text-lg text-gray-700 font-light leading-relaxed">
             Clear answers on planning permission, building control drawings,
             permitted development, and working with Permitas across England.
           </p>

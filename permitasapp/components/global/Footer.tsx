@@ -35,9 +35,9 @@ export default function Footer({
   console.log("[Debug] Designed By Link:", designedByLink);
 
   return (
-    <footer className="relative z-50 bg-black text-white px-6 md:px-12 py-24 md:py-32">
+    <footer className="relative z-50 bg-black text-white px-5 sm:px-6 md:px-12 py-14 md:py-20 border-t border-white/10">
       <div className="container mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 mb-14 md:mb-20">
           {/* Left: Navigation */}
           <div className="space-y-4">
             <h3 className="text-sm font-bold tracking-widest text-gray-500 mb-6">

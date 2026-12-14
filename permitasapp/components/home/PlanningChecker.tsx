@@ -120,10 +120,10 @@ export default function PlanningChecker() {
   return (
     <section
       id="project-checker"
-      className="bg-neutral-950 text-white py-24 px-6 md:px-12 border-t border-white/10"
+      className="bg-neutral-950 text-white py-14 md:py-20 px-5 sm:px-6 md:px-12 border-t border-white/10"
     >
       <div className="container mx-auto max-w-5xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-3">
               Interactive Scope Checker · England
@@ -172,7 +172,7 @@ export default function PlanningChecker() {
           </div>
         </div>
 
-        <div className="border border-white/15 bg-black/60 p-6 sm:p-10 min-h-[280px] flex flex-col justify-center">
+        <div className="border border-white/15 bg-black/60 p-5 sm:p-8 flex flex-col justify-center">
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div

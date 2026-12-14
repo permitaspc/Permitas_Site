@@ -18,7 +18,7 @@ export default async function ServicesIndexPage() {
   const services = await reader.collections.services.all();
 
   return (
-    <div className="w-full bg-white text-black pt-32 pb-24">
+    <div className="w-full bg-white text-black pt-24 md:pt-28 pb-16">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -26,15 +26,15 @@ export default async function ServicesIndexPage() {
         ])}
       />
 
-      <div className="container mx-auto px-6 md:px-12">
-        <header className="max-w-4xl mb-20">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">
+      <div className="container mx-auto px-5 sm:px-6 md:px-12">
+        <header className="max-w-4xl mb-12 md:mb-16">
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
             England-Wide Consultancy
           </p>
-          <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-none mb-8">
+          <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-none mb-5">
             Our Services
           </h1>
-          <p className="text-xl md:text-2xl text-gray-700 font-light leading-relaxed">
+          <p className="text-base sm:text-lg md:text-2xl text-gray-700 font-light leading-relaxed">
             Clear architectural drawings, practical planning advice, and end-to-end
             council submission support for homeowners, landlords, and developers
             across England.

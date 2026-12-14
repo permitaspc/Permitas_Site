@@ -34,7 +34,7 @@ export default async function ProjectsPage() {
   });
 
   return (
-    <div className="w-full bg-white pt-32 pb-0">
+    <div className="w-full bg-white pt-24 md:pt-28 pb-0">
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
@@ -46,8 +46,8 @@ export default async function ProjectsPage() {
         - Clean Typography based on image 29c942
         - Container restricted only for text alignment
       */}
-      <div className="container mx-auto px-6 md:px-12 mb-20">
-        <h1 className="text-6xl md:text-9xl font-bold tracking-tighter text-black leading-none">
+      <div className="container mx-auto px-5 sm:px-6 md:px-12 mb-12 md:mb-16">
+        <h1 className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter text-black leading-none">
           Selected Works
         </h1>
       </div>

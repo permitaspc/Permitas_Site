@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useState, type MouseEvent } from "react";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
 interface HeroProps {
   headline?: string;
@@ -36,7 +36,7 @@ export default function Hero({
     "https://videos.pexels.com/video-files/3129957/3129957-hd_1920_1080_25fps.mp4";
 
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 1000], [0, 400]);
+  const y = useTransform(scrollY, [0, 1000], [0, 300]);
 
   const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -48,11 +48,11 @@ export default function Hero({
   return (
     <section
       onMouseMove={handleMouseMove}
-      className="relative h-screen w-full overflow-hidden bg-black text-white flex items-center justify-center"
+      className="relative min-h-[82svh] md:h-[92vh] w-full overflow-hidden bg-black text-white flex items-center justify-center pt-20 pb-14"
     >
       {/* Video Background Layer */}
       <motion.div style={{ y }} className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-black/45 z-10" />
+        <div className="absolute inset-0 bg-black/50 z-10" />
         <video
           autoPlay
           loop
@@ -69,9 +69,9 @@ export default function Hero({
         )}
       </motion.div>
 
-      {/* Interactive Mouse Spotlight */}
+      {/* Interactive Mouse Spotlight (Desktop) */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-10 hidden md:block transition-opacity duration-300"
         style={{
           background: `radial-gradient(600px circle at ${mousePos.x}% ${mousePos.y}%, rgba(255,255,255,0.10), transparent 60%)`,
         }}
@@ -79,7 +79,7 @@ export default function Hero({
 
       {/* Subtle Architectural Grid */}
       <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-[0.06]"
+        className="pointer-events-none absolute inset-0 z-10 opacity-[0.05]"
         style={{
           backgroundImage:
             "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
@@ -88,37 +88,32 @@ export default function Hero({
       />
 
       {/* Content Layer */}
-      <div className="relative z-20 container mx-auto px-6 text-center">
+      <div className="relative z-20 container mx-auto px-5 sm:px-6 text-center max-w-5xl">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <div className="inline-flex items-center gap-2 border border-white/20 bg-white/5 backdrop-blur-sm px-4 py-1.5 text-xs font-mono uppercase tracking-widest text-gray-200 mb-6">
-            <Sparkles className="w-3.5 h-3.5" />
-            England-Wide Planning &amp; Building Control
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold tracking-tighter mb-6 uppercase leading-none">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4 sm:mb-6 uppercase leading-[1.05]">
             {typeof headline === "string" ? headline : textHeadline}
           </h1>
 
-          <p className="text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto uppercase tracking-widest font-mono">
+          <p className="text-sm sm:text-base md:text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed">
             {textSubhead}
           </p>
 
           {/* Dual Interactive CTAs */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto">
             <a
               href="#project-checker"
-              className="inline-flex items-center gap-2 bg-white text-black px-8 py-3.5 text-sm font-bold tracking-widest hover:bg-gray-200 transition-all duration-300 uppercase"
+              className="inline-flex items-center justify-center gap-2 bg-white text-black px-6 py-3.5 text-xs sm:text-sm font-bold tracking-widest hover:bg-gray-200 transition-all duration-300 uppercase"
             >
               Check Your Project
               <ArrowDown className="w-4 h-4" />
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 border border-white/80 px-8 py-3.5 text-sm font-bold tracking-widest hover:bg-white hover:text-black transition-all duration-300 uppercase"
+              className="inline-flex items-center justify-center gap-2 border border-white/80 px-6 py-3.5 text-xs sm:text-sm font-bold tracking-widest hover:bg-white hover:text-black transition-all duration-300 uppercase"
             >
               Free Consultation
               <ArrowUpRight className="w-4 h-4" />
@@ -126,18 +121,6 @@ export default function Hero({
           </div>
         </motion.div>
       </div>
-
-      {/* Animated Scroll Cue */}
-      <motion.a
-        href="#project-checker"
-        aria-label="Scroll to project checker"
-        animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-[10px] font-mono uppercase tracking-[0.25em] text-gray-400 hover:text-white transition-colors"
-      >
-        <span>Scroll</span>
-        <ArrowDown className="w-4 h-4" />
-      </motion.a>
     </section>
   );
 }

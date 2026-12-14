@@ -54,7 +54,7 @@ export default async function ServiceDetailPage({
   const faqs = service.faqs?.filter((f) => f.question && f.answer) ?? [];
 
   return (
-    <article className="w-full bg-white text-black pt-32 pb-24">
+    <article className="w-full bg-white text-black pt-24 md:pt-28 pb-16">
       <JsonLd
         data={buildServiceJsonLd({
           slug,
@@ -89,14 +89,14 @@ export default async function ServiceDetailPage({
           All Services
         </Link>
 
-        <header className="mb-14 border-b border-black/15 pb-12">
-          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-4">
+        <header className="mb-10 border-b border-black/15 pb-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">
             Permitas Service · England
           </p>
-          <h1 className="text-4xl md:text-7xl font-bold tracking-tighter leading-none mb-6">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tighter leading-none mb-5">
             {service.title}
           </h1>
-          <p className="text-xl md:text-2xl text-gray-700 font-light leading-relaxed max-w-3xl">
+          <p className="text-base sm:text-lg md:text-2xl text-gray-700 font-light leading-relaxed max-w-3xl">
             {service.summary}
           </p>
           {service.timeline && (

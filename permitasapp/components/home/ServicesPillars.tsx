@@ -49,10 +49,10 @@ export default function ServicesPillars({ services }: ServicesPillarsProps) {
     services && services.length > 0 ? services : defaultServices;
 
   return (
-    <section className="bg-neutral-950 text-white py-24 px-6 md:px-12 border-t border-white/10">
+    <section className="bg-neutral-950 text-white py-14 md:py-20 px-5 sm:px-6 md:px-12 border-t border-white/10">
       <div className="container mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
-          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <h3 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tighter">
             We handle the paperwork.
             <br />
             You focus on the build.
@@ -78,7 +78,7 @@ export default function ServicesPillars({ services }: ServicesPillarsProps) {
                 href={href}
                 onMouseEnter={() => setActiveIndex(index)}
                 onFocus={() => setActiveIndex(index)}
-                className="group block border-t border-white/20 py-9 relative overflow-hidden focus:outline-none"
+                className="group block border-t border-white/20 py-5 md:py-7 relative overflow-hidden focus:outline-none"
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 z-10 relative">
                   <div className="flex items-baseline gap-6 md:w-1/2">

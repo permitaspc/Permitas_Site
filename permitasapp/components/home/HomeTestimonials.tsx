@@ -1,24 +1,21 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-
 const defaultTestimonials = [
   {
     quote:
-      "Working with Permitas was a great experience. Their knowledge of planning regulations combined with creative solutions helped us get approval on a difficult site.",
+      "Working with Permitas was a great experience. Their knowledge of planning regulations helped us get approval on a difficult site.",
     author: "James H.",
     role: "Homeowner, London",
   },
   {
     quote:
-      "Excellent work, communication was always super easy and efficient. They really made our job easy! The drawing pack was professional and validated immediately.",
+      "Communication was always easy and efficient. The drawing pack was professional and validated by the council immediately.",
     author: "Sarah T.",
     role: "Property Developer",
   },
   {
     quote:
-      "You leave the consultation knowing exactly what is achievable. No nasty surprises later. A rare level of care and commitment in this industry.",
+      "You leave the consultation knowing exactly what is achievable. No nasty surprises later.",
     author: "Michael R.",
     role: "Architectural Lead",
   },
@@ -29,7 +26,6 @@ interface TestimonialEntry {
   entry: {
     client: string;
     quote: string;
-    // role is currently missing in schema, so we default
   };
 }
 
@@ -44,101 +40,43 @@ export default function HomeTestimonials({
 }: HomeTestimonialsProps) {
   const displayItems =
     items && items.length > 0
-      ? items.map((t) => ({
+      ? items.slice(0, 6).map((t) => ({
           quote: t.entry.quote,
           author: t.entry.client,
-          role: "Verified Client", // Schema update pending for Role field
+          role: "Verified Client",
         }))
       : defaultTestimonials;
 
-  // Split items into 3 columns for desktop H-O-H layout
-  const col1: typeof displayItems = [];
-  const col2: typeof displayItems = [];
-  const col3: typeof displayItems = [];
-
-  displayItems.forEach((item, index) => {
-    if (index % 3 === 0) col1.push(item);
-    else if (index % 3 === 1) col2.push(item);
-    else col3.push(item);
-  });
-
-  const containerRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    // Start tracking when the top of the container hits the top of viewport
-    // Stop tracking when the bottom of the container hits the bottom of viewport
-    offset: ["start start", "end end"],
-  });
-
-  // Fade out the heading as the user scrolls through the container
-  // 0 -> 0.3 scroll distance = opacity 1 -> 0
-  const headingOpacity = useTransform(scrollYProgress, [0, 0.4], [1, 0]);
-
   return (
-    // Make the section tall so there's plenty of scroll space for the parallax effect
-    <section
-      ref={containerRef}
-      className="bg-black text-white relative min-h-[150vh] border-t border-white/10"
-    >
-      {/* Sticky Background Heading */}
-      <div className="sticky top-0 h-screen w-full flex items-start pt-[25vh] justify-center overflow-hidden z-0 pointer-events-none">
-        <motion.h2
-          style={{ opacity: headingOpacity }}
-          className="text-5xl md:text-7xl lg:text-[100px] font-bold uppercase tracking-tighter leading-none max-w-5xl text-center px-6"
-        >
-          {heading || "TRUSTED BY CLIENTS"}
-        </motion.h2>
-      </div>
+    <section className="bg-black text-white py-14 md:py-20 px-5 sm:px-6 md:px-12 border-t border-white/10">
+      <div className="container mx-auto max-w-6xl">
+        <div className="mb-8 md:mb-12">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-gray-400 mb-2">
+            Client Feedback
+          </p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tighter">
+            {heading || "Trusted by Clients"}
+          </h2>
+        </div>
 
-      {/* Foreground Scrolling Grid */}
-      {/* We use a negative margin top on mobile if we want cards to overlap earlier, 
-          but usually we just let them flow naturally down below the initial viewport. */}
-      <div className="relative z-10 container mx-auto px-6 md:px-12 pb-32 -mt-[50vh] md:-mt-[40vh]">
-        {/* Desktop: 3 Columns (H-O-H Staggered). Mobile: 1 Column */}
-        <div className="flex flex-col md:flex-row gap-6 items-start">
-          {/* Column 1 */}
-          <div className="w-full md:w-1/3 flex flex-col gap-6">
-            {col1.map((t, i) => (
-              <TestimonialCard key={`c1-${i}`} t={t} />
-            ))}
-          </div>
-
-          {/* Column 2 (Middle - Pushed Down for Stagger) */}
-          <div className="w-full md:w-1/3 flex flex-col gap-6 md:mt-32">
-            {col2.map((t, i) => (
-              <TestimonialCard key={`c2-${i}`} t={t} />
-            ))}
-          </div>
-
-          {/* Column 3 */}
-          <div className="w-full md:w-1/3 flex flex-col gap-6">
-            {col3.map((t, i) => (
-              <TestimonialCard key={`c3-${i}`} t={t} />
-            ))}
-          </div>
+        {/* Mobile: Horizontal Snap Carousel | Desktop: Clean 3-Col Grid */}
+        <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0">
+          {displayItems.map((item, idx) => (
+            <div
+              key={idx}
+              className="min-w-[82vw] sm:min-w-[60vw] md:min-w-0 snap-start border border-white/15 bg-neutral-950 p-6 flex flex-col justify-between gap-6"
+            >
+              <p className="text-sm sm:text-base text-gray-200 leading-relaxed">
+                &ldquo;{item.quote}&rdquo;
+              </p>
+              <div className="border-t border-white/10 pt-4">
+                <p className="text-sm font-bold text-white">{item.author}</p>
+                <p className="text-xs font-mono text-gray-500">{item.role}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-// Extracted Card Component for Cleanliness
-function TestimonialCard({
-  t,
-}: {
-  t: { quote: string; author: string; role: string };
-}) {
-  return (
-    <div className="flex flex-col justify-between bg-neutral-900 border border-white/10 p-8 md:p-10 hover:border-white/30 transition-colors shadow-2xl">
-      <p className="text-lg md:text-xl lg:text-2xl leading-relaxed mb-12 text-gray-300">
-        {t.quote}
-      </p>
-      <div className="mt-auto pt-6 border-t border-white/10">
-        <p className="font-bold uppercase tracking-wider text-white mb-1">
-          {t.author}
-        </p>
-        {t.role && <p className="text-sm text-gray-500">{t.role}</p>}
-      </div>
-    </div>
   );
 }
