@@ -71,6 +71,8 @@ export default async function Home() {
       coverImage: project.entry.coverImage,
       category: project.entry.category,
       status: project.entry.status,
+      location: project.entry.location,
+      year: project.entry.year,
     },
   }));
 
