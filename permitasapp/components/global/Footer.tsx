@@ -54,6 +54,12 @@ export default function Footer({
                 Services
               </Link>
               <Link
+                href="/guides"
+                className="hover:text-gray-400 transition-colors"
+              >
+                Guides
+              </Link>
+              <Link
                 href="/projects"
                 className="hover:text-gray-400 transition-colors"
               >

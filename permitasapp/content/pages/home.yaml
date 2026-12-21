@@ -39,8 +39,39 @@ services:
       Change of use planning support, drawings and application guidance for
       residential, mixed-use and commercial property proposals.
     linkUrl: /services/change-of-use
-processSteps: []
-featuredProjects: []
+processSteps:
+  - title: Feasibility & Brief
+    description: >-
+      Share your property postcode and project goals. We assess Permitted
+      Development rights, local council policy, heritage constraints, and provide
+      a fixed-fee quote.
+  - title: Measured Survey
+    description: >-
+      We record accurate laser-measured site and floor-plan dimensions so your
+      existing and proposed architectural drawings start on reliable data.
+  - title: Architectural Design
+    description: >-
+      We prepare scaled floor plans, elevations, and sections that balance your
+      layout goals with England national and Local Planning Authority policies.
+  - title: Planning & PD Pack
+    description: >-
+      Your full submission pack is compiled, including Planning Statements,
+      Heritage or Design & Access Statements, and Lawful Development evidence
+      where required.
+  - title: Portal Submission
+    description: >-
+      We submit your application via the Planning Portal and act as your agent,
+      managing validation, neighbour consultations, and planning officer queries
+      through the 8-week determination period.
+  - title: Building Regulations
+    description: >-
+      Once planning or Permitted Development is confirmed, we produce detailed
+      Building Regulations technical drawings ready for Building Control
+      approval and contractor pricing.
+featuredProjects:
+  - buckinghamshire-residence
+  - poland-veedu
+  - preston-takeaway
 testimonialHeading: More Than Just Business.
 inlineTestimonials: []
 testimonialSelection:

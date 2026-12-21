@@ -26,6 +26,7 @@ export default function Header({ siteTitle, logo, navItems }: HeaderProps) {
     ? navItems
     : [
         { label: "Services", link: "/services" },
+        { label: "Guides", link: "/guides" },
         { label: "Work", link: "/projects" },
         { label: "About", link: "/about" },
         { label: "FAQ", link: "/faq" },

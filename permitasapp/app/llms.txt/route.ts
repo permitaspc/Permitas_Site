@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { reader } from "@/app/lib/keystatic";
+import { getAllGuides } from "@/app/lib/guides";
 import { SITE_URL, DEFAULT_DESCRIPTION } from "@/app/lib/seo";
 
 export const revalidate = 3600;
@@ -12,6 +13,7 @@ export async function GET() {
     reader.collections.faqs.all().catch(() => []),
   ]);
 
+  const guides = getAllGuides();
   const description = settings?.siteDescription?.trim() || DEFAULT_DESCRIPTION;
   const email = settings?.contactEmail || "planning@permitas.co.uk";
   const phone = settings?.contactPhone || "+447482789852";
@@ -39,12 +41,24 @@ export async function GET() {
     "",
     "## Key Pages",
     `- [Home](${SITE_URL}/)`,
+    `- [Planning & Building Control Guides](${SITE_URL}/guides)`,
     `- [Studio & Team](${SITE_URL}/about)`,
     `- [Selected Projects](${SITE_URL}/projects)`,
     `- [Frequently Asked Questions](${SITE_URL}/faq)`,
     `- [Contact](${SITE_URL}/contact)`,
+    `- [Full Knowledge Base (llms-full.txt)](${SITE_URL}/llms-full.txt)`,
     "",
   ];
+
+  if (guides.length > 0) {
+    lines.push("## Planning & Building Control Guides");
+    for (const g of guides) {
+      lines.push(
+        `- [${g.title}](${SITE_URL}/guides/${g.slug}): ${g.description}`,
+      );
+    }
+    lines.push("");
+  }
 
   if (projects.length > 0) {
     lines.push("## Case Studies & Projects");

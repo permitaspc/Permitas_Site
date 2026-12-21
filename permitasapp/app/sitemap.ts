@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { reader } from "@/app/lib/keystatic";
+import { getAllGuides } from "@/app/lib/guides";
 import { SITE_URL } from "@/app/lib/seo";
 
 export const revalidate = 3600;
@@ -16,6 +17,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${SITE_URL}/services`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/guides`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
@@ -84,5 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     serviceRoutes = [];
   }
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes];
+  const guideRoutes: MetadataRoute.Sitemap = getAllGuides().map((guide) => ({
+    url: `${SITE_URL}/guides/${guide.slug}`,
+    lastModified: guide.updatedAt ? new Date(guide.updatedAt) : now,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...guideRoutes, ...projectRoutes];
 }
