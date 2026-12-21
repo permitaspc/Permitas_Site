@@ -113,13 +113,61 @@ export function buildOrganizationJsonLd(settings?: OrganizationSettings | null) 
         description: settings?.siteDescription?.trim() || DEFAULT_DESCRIPTION,
         email: settings?.contactEmail || "planning@permitas.co.uk",
         telephone: settings?.contactPhone || "+447482789852",
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: "England",
-          containedInPlace: {
-            "@type": "Country",
-            name: "United Kingdom",
+        areaServed: [
+          {
+            "@type": "AdministrativeArea",
+            name: "England",
+            containedInPlace: {
+              "@type": "Country",
+              name: "United Kingdom",
+            },
           },
+          { "@type": "City", name: "London" },
+          { "@type": "City", name: "Manchester" },
+          { "@type": "City", name: "Birmingham" },
+          { "@type": "City", name: "Bristol" },
+          { "@type": "City", name: "Leeds" },
+          { "@type": "AdministrativeArea", name: "Buckinghamshire" },
+          { "@type": "AdministrativeArea", name: "Surrey" },
+          { "@type": "AdministrativeArea", name: "Kent" },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Planning & Building Control Services",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Planning Applications",
+                url: `${SITE_URL}/services/planning-applications`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Building Regulations Drawings",
+                url: `${SITE_URL}/services/building-regulations`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Permitted Development & Lawful Development Certificates",
+                url: `${SITE_URL}/services/permitted-development`,
+              },
+            },
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: "Change of Use Planning",
+                url: `${SITE_URL}/services/change-of-use`,
+              },
+            },
+          ],
         },
         address: {
           "@type": "PostalAddress",

@@ -72,7 +72,70 @@ export default async function ServicesIndexPage() {
           ))}
         </div>
 
-        <section className="mt-20 bg-neutral-950 text-white p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <section className="mt-16 border-t border-black/10 pt-12">
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">
+            Which Approval Do You Need in England?
+          </h2>
+          <p className="text-sm md:text-base text-gray-600 mb-6 max-w-2xl">
+            Quick comparison of UK planning and building control routes for
+            homeowners, landlords, and developers.
+          </p>
+          <div className="overflow-x-auto border border-black/15">
+            <table className="w-full text-left text-sm border-collapse">
+              <thead className="bg-neutral-50 border-b border-black/15 text-xs font-mono uppercase tracking-wider text-gray-600">
+                <tr>
+                  <th className="p-4">Route</th>
+                  <th className="p-4">When It Applies</th>
+                  <th className="p-4">Drawing Time</th>
+                  <th className="p-4">Council Decision</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/10">
+                <tr>
+                  <td className="p-4 font-semibold">Planning Application</td>
+                  <td className="p-4 text-gray-700">
+                    Larger extensions, flats, conservation areas, or listed
+                    buildings
+                  </td>
+                  <td className="p-4 font-mono text-xs">2–3 weeks</td>
+                  <td className="p-4 font-mono text-xs">~8 weeks</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold">
+                    Permitted Development (LDC)
+                  </td>
+                  <td className="p-4 text-gray-700">
+                    Standard rear extensions, rear dormers &amp; outbuildings on
+                    houses
+                  </td>
+                  <td className="p-4 font-mono text-xs">1–2 weeks</td>
+                  <td className="p-4 font-mono text-xs">~8 weeks (LDC)</td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold">Building Regulations</td>
+                  <td className="p-4 text-gray-700">
+                    Required for structural, fire, thermal &amp; drainage safety
+                    before build
+                  </td>
+                  <td className="p-4 font-mono text-xs">2–3 weeks</td>
+                  <td className="p-4 font-mono text-xs">
+                    Building Control review
+                  </td>
+                </tr>
+                <tr>
+                  <td className="p-4 font-semibold">Change of Use</td>
+                  <td className="p-4 text-gray-700">
+                    Class E to residential (Class MA), HMOs, or commercial units
+                  </td>
+                  <td className="p-4 font-mono text-xs">2–4 weeks</td>
+                  <td className="p-4 font-mono text-xs">~8 weeks</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="mt-16 bg-neutral-950 text-white p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
             <h2 className="text-2xl md:text-4xl font-bold tracking-tight mb-2">
               Not sure which application you need?
