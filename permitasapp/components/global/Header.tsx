@@ -40,14 +40,20 @@ export default function Header({ siteTitle, logo, navItems }: HeaderProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-[70] text-white transition-all duration-300">
+      <header
+        className={`fixed top-0 left-0 w-full z-[70] text-white transition-all duration-300 ${
+          isHome
+            ? "bg-black/40 backdrop-blur-md"
+            : "bg-black/90 backdrop-blur-md border-b border-white/10"
+        }`}
+      >
         <div className="glass-header">
           <div className="glass-header-content">
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center gap-4">
               {/* Brand / Logo */}
-              <Link href="/" className="relative z-[70]">
+              <Link href="/" className="relative z-[70] shrink-0">
                 {logo ? (
-                  <div className="relative w-24 h-6 md:w-42 md:h-10.5">
+                  <div className="relative w-24 h-6 md:w-36 md:h-9">
                     <Image
                       src={logo}
                       alt={title}
@@ -63,14 +69,14 @@ export default function Header({ siteTitle, logo, navItems }: HeaderProps) {
                 )}
               </Link>
 
-              {/* Desktop Navigation */}
-              <nav className="hidden md:block">
-                <ul className="flex gap-8 md:gap-9 text-xl font-medium tracking-wide uppercase">
+              {/* Desktop Navigation (lg+ to prevent 768px tablet overflow) */}
+              <nav className="hidden lg:block">
+                <ul className="flex gap-6 xl:gap-8 text-base xl:text-lg font-medium tracking-wide uppercase">
                   {menu.map((item) => (
                     <li key={item.link}>
                       <Link
                         href={item.link}
-                        className="hover:underline underline-offset-4 decoration-1"
+                        className="hover:underline underline-offset-4 decoration-1 whitespace-nowrap"
                       >
                         {item.label}
                       </Link>
@@ -79,10 +85,10 @@ export default function Header({ siteTitle, logo, navItems }: HeaderProps) {
                 </ul>
               </nav>
 
-              {/* Mobile Menu Toggle (The "Equal" to "Box") */}
+              {/* Mobile / Tablet Menu Toggle */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden relative z-[70] w-7.5 h-7.5 flex flex-col justify-center items-center gap-1 focus:outline-none"
+                className="lg:hidden relative z-[70] w-7.5 h-7.5 flex flex-col justify-center items-center gap-1 focus:outline-none"
                 aria-label="Toggle Menu"
               >
                 <AnimatePresence mode="wait">

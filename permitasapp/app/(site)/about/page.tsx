@@ -52,27 +52,40 @@ export default async function AboutPage() {
       {/* Stats Bar (Option C) */}
       {aboutPageData?.stats && <StatsBar stats={aboutPageData.stats} />}
 
-      <div className="container mx-auto px-6 md:px-12 mt-24">
-        {/* Team Section Header */}
-        <div className="flex items-end justify-between border-b border-black pb-4 mb-12">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-gray-500">
-            Our Team
-          </h2>
-          <span className="text-xs font-mono text-gray-400">
-            ({teamMembers.length})
-          </span>
-        </div>
-
-        {/* Team Feed - Aligned with container */}
-        <div className="w-full">
-          {teamMembers.length > 0 ? (
-            <TeamFeed team={teamMembers} />
-          ) : (
-            <div className="py-10 text-gray-500">
-              <p>No team members listed yet.</p>
+      <div className="container mx-auto px-5 sm:px-6 md:px-12 mt-16 mb-16">
+        {teamMembers.length > 0 ? (
+          <>
+            <div className="flex items-end justify-between border-b border-black pb-4 mb-12">
+              <h2 className="text-sm font-bold uppercase tracking-widest text-gray-500">
+                Our Team
+              </h2>
+              <span className="text-xs font-mono text-gray-400">
+                ({teamMembers.length})
+              </span>
             </div>
-          )}
-        </div>
+            <div className="w-full">
+              <TeamFeed team={teamMembers} />
+            </div>
+          </>
+        ) : (
+          <div className="border-t border-black/15 pt-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
+                England-Wide Planning &amp; Building Control Support
+              </h2>
+              <p className="text-gray-600 max-w-xl">
+                Fixed-fee architectural drawings, Permitted Development guidance,
+                and full Planning Portal management from concept to decision.
+              </p>
+            </div>
+            <a
+              href="/contact"
+              className="inline-block bg-black text-white px-6 py-3.5 text-sm font-semibold uppercase tracking-wider hover:bg-neutral-800 transition-colors shrink-0"
+            >
+              Book a Consultation
+            </a>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -153,20 +153,34 @@ export default function Footer({
             <span className="leading-relaxed">
               © {currentYear} {footerText || "Permitas. All Rights Reserved."}
             </span>
-            <span>
-              {designedByLink ? (
-                <a 
-                  href={designedByLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="hover:text-white transition-colors"
-                >
-                  {designedByText || "Designed by Permitas"}
-                </a>
-              ) : (
-                designedByText || "Designed by Permitas"
-              )}
-            </span>
+            <div className="flex items-center justify-center md:justify-end gap-6">
+              <Link
+                href="/legal/privacy"
+                className="hover:text-white transition-colors"
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                href="/legal/terms"
+                className="hover:text-white transition-colors"
+              >
+                Terms
+              </Link>
+              <span>
+                {designedByLink ? (
+                  <a
+                    href={designedByLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    {designedByText || "Designed by Permitas"}
+                  </a>
+                ) : (
+                  designedByText || "Designed by Permitas"
+                )}
+              </span>
+            </div>
           </div>
         </div>
       </div>

@@ -145,7 +145,7 @@ export default async function ServiceDetailPage({
         <section className="bg-neutral-950 text-white p-10 md:p-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
           <div>
             <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-2">
-              Ready to discuss your {service.title.toLowerCase()}?
+              Ready to discuss {service.title.toLowerCase()}?
             </h2>
             <p className="text-gray-300 max-w-xl">
               Share your property postcode and project goals for clear advice

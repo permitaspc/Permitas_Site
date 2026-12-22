@@ -26,6 +26,16 @@ const nextConfig: NextConfig = {
         destination: "/legal/privacy",
         permanent: true,
       },
+      {
+        source: "/privacy",
+        destination: "/legal/privacy",
+        permanent: true,
+      },
+      {
+        source: "/terms",
+        destination: "/legal/terms",
+        permanent: true,
+      },
     ];
   },
 };
